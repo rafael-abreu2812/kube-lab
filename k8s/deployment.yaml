@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-canada-deployment
+spec:
+  replicas: 2 
+  selector:
+    matchLabels:
+      app: app-canada
+  template:
+    metadata:
+      labels:
+        app: app-canada
+    spec:
+      containers:
+      - name: app-canada-container
+        image: app-canada:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
